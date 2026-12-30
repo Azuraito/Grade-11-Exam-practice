@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 11 English — Ultimate Exam Practice</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .font-arabic {
+      font-family: 'Cairo', 'Inter', sans-serif;
+      direction: rtl;
+    }
+    mark.keyword-clue {
+      background: linear-gradient(120deg, #fef08a 0%, #fde047 100%);
+      color: #713f12;
+      padding: 0.1rem 0.45rem;
+      border-radius: 0.4rem;
+      font-weight: 700;
+      box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.35), 0 2px 6px rgba(234, 179, 8, 0.25);
+    }
+    .fade-in {
+      animation: fadeIn 0.28s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-500 flex items-center justify-center text-white font-extrabold shadow-md shrink-0">
+          G11
+        </div>
+        <div class="truncate">
+          <h1 class="text-sm sm:text-base font-extrabold text-slate-900 truncate">
+            Grade 11 English — Ultimate Exam Practice
+          </h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 truncate">
+            Kuwait First Semester · Vocabulary · Grammar · Set Book
+          </p>
+        </div>
+      </div>
+
+      <button
+        id="backBtn"
+        onclick="goHome()"
+        class="hidden items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer shrink-0"
+      >
+        <span>←</span>
+        <span class="hidden sm:inline">Back to Dashboard</span>
+        <span class="sm:hidden">Home</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ======================= HOME DASHBOARD VIEW ======================= -->
+    <section id="homeView" class="fade-in space-y-8">
+      <!-- Hero Banner -->
+      <div class="bg-gradient-to-r from-indigo-600 via-indigo-700 to-emerald-600 rounded-3xl p-6 sm:p-8 text-white shadow-lg">
+        <div class="max-w-2xl space-y-2">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold backdrop-blur-sm">
+            First Term Paper Two Revision
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            Ready to ace your Grade 11 Final Exam?
+          </h2>
+          <p class="text-indigo-100 text-sm sm:text-base leading-relaxed">
+            Practice real Kuwait final exam questions (2021–2026) and the 2026–2027 Test Bank. Choose a mode and focus area below—instant feedback included.
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 1: Choose Exam Mode -->
+      <div class="space-y-4">
+        <div class="flex items-center gap-2.5">
+          <span class="w-7 h-7 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center">1</span>
+          <h3 class="text-lg font-bold text-slate-900">Step 1: Choose Exam Mode</h3>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="modeCards">
+          <!-- Mode 1 -->
+          <button type="button" onclick="selectMode('past')" data-mode="past"
+            class="mode-card text-left p-5 rounded-2xl bg-white border-2 border-indigo-600 shadow-sm hover:shadow-md transition cursor-pointer relative overflow-hidden">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold mb-2">
+                  2021–2026
+                </span>
+                <h4 class="font-bold text-slate-900 text-base">Past 5 Final Exams</h4>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                  Pick a specific exam year or practice all 5 official Paper Two exams.
+                </p>
+              </div>
+              <span class="text-2xl">📚</span>
+            </div>
+          </button>
+
+          <!-- Mode 2 -->
+          <button type="button" onclick="selectMode('bank')" data-mode="bank"
+            class="mode-card text-left p-5 rounded-2xl bg-white border-2 border-slate-200 hover:border-indigo-300 shadow-sm hover:shadow-md transition cursor-pointer">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold mb-2">
+                  NEW 2026–2027
+                </span>
+                <h4 class="font-bold text-slate-900 text-base">2026–2027 Test Bank Practice</h4>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                  Compiled 2026–2027 Set Book Q&As plus core exam-style Vocab & Grammar.
+                </p>
+              </div>
+              <span class="text-2xl">✨</span>
+            </div>
+          </button>
+
+          <!-- Mode 3 -->
+          <button type="button" onclick="selectMode('shuffled')" data-mode="shuffled"
+            class="mode-card text-left p-5 rounded-2xl bg-white border-2 border-slate-200 hover:border-indigo-300 shadow-sm hover:shadow-md transition cursor-pointer">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-lg bg-violet-50 text-violet-700 text-xs font-bold mb-2">
+                  RANDOM MIX
+                </span>
+                <h4 class="font-bold text-slate-900 text-base">Ultimate Shuffled Mix</h4>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                  Randomly shuffles questions across all modes for a fresh run every time.
+                </p>
+              </div>
+              <span class="text-2xl">🔀</span>
+            </div>
+          </button>
+
+          <!-- Mode 4 -->
+          <button type="button" onclick="selectMode('easy')" data-mode="easy"
+            class="mode-card text-left p-5 rounded-2xl bg-white border-2 border-slate-200 hover:border-amber-400 shadow-sm hover:shadow-md transition cursor-pointer">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold mb-2">
+                  EN + عربي
+                </span>
+                <h4 class="font-bold text-slate-900 text-base">Easy / Confidence Mode</h4>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                  Shuffled with <mark class="keyword-clue text-xs">highlighted keywords</mark>, Arabic translations & simple grammar tips.
+                </p>
+              </div>
+              <span class="text-2xl">🌟</span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Year Selector (Only shown for Mode 1: Past 5 Final Exams) -->
+        <div id="yearSelectorBox" class="bg-indigo-50/70 border border-indigo-100 rounded-2xl p-4 flex flex-wrap items-center gap-2">
+          <span class="text-xs font-bold text-indigo-800 uppercase tracking-wide mr-2">Select Exam Year:</span>
+          <button type="button" onclick="selectYear('ALL')" data-year="ALL" class="year-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white cursor-pointer transition">All 5 Years</button>
+          <button type="button" onclick="selectYear('2025/2026')" data-year="2025/2026" class="year-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-indigo-50 cursor-pointer transition">2025/2026</button>
+          <button type="button" onclick="selectYear('2024/2025')" data-year="2024/2025" class="year-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-indigo-50 cursor-pointer transition">2024/2025</button>
+          <button type="button" onclick="selectYear('2023/2024')" data-year="2023/2024" class="year-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-indigo-50 cursor-pointer transition">2023/2024</button>
+          <button type="button" onclick="selectYear('2022/2023')" data-year="2022/2023" class="year-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-indigo-50 cursor-pointer transition">2022/2023</button>
+          <button type="button" onclick="selectYear('2021/2022')" data-year="2021/2022" class="year-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-indigo-50 cursor-pointer transition">2021/2022</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Choose Focus Area -->
+      <div class="space-y-4">
+        <div class="flex items-center gap-2.5">
+          <span class="w-7 h-7 rounded-full bg-emerald-600 text-white text-xs font-bold flex items-center justify-center">2</span>
+          <h3 class="text-lg font-bold text-slate-900">Step 2: Choose Focus Area</h3>
+        </div>
+
+        <div class="flex flex-wrap gap-3" id="areaPills">
+          <button type="button" onclick="selectArea('ALL')" data-area="ALL"
+            class="area-pill px-5 py-3 rounded-2xl text-sm font-bold bg-emerald-600 text-white shadow-sm cursor-pointer transition">
+            ALL (Vocab + Grammar + Set Book)
+          </button>
+          <button type="button" onclick="selectArea('vocab')" data-area="vocab"
+            class="area-pill px-5 py-3 rounded-2xl text-sm font-bold bg-white text-slate-700 border-2 border-slate-200 hover:border-emerald-400 cursor-pointer transition">
+            Vocabulary Only
+          </button>
+          <button type="button" onclick="selectArea('grammar')" data-area="grammar"
+            class="area-pill px-5 py-3 rounded-2xl text-sm font-bold bg-white text-slate-700 border-2 border-slate-200 hover:border-emerald-400 cursor-pointer transition">
+            Grammar Only
+          </button>
+          <button type="button" onclick="selectArea('setbook')" data-area="setbook"
+            class="area-pill px-5 py-3 rounded-2xl text-sm font-bold bg-white text-slate-700 border-2 border-slate-200 hover:border-emerald-400 cursor-pointer transition">
+            Set Book Only
+          </button>
+        </div>
+      </div>
+
+      <!-- Start CTA -->
+      <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="text-center sm:text-left">
+          <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Ready to Start</p>
+          <p id="selectionSummary" class="text-sm sm:text-base font-bold text-slate-900 mt-0.5">
+            Past 5 Final Exams (All 5 Years) · ALL Sections
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="startQuiz()"
+          class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white font-bold text-base shadow-md shadow-indigo-200 transition cursor-pointer"
+        >
+          Start Practice →
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================= QUIZ VIEW ======================= -->
+    <section id="quizView" class="hidden fade-in space-y-5">
+      <!-- Progress & Score Header -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="quizModeBadge" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold">Mode</span>
+            <span id="quizCounter" class="text-xs sm:text-sm font-semibold text-slate-600">Question 1 of 10</span>
+          </div>
+          <div class="flex items-center gap-3 text-xs sm:text-sm font-bold">
+            <span class="text-emerald-600">✓ <span id="liveCorrect">0</span></span>
+            <span class="text-rose-600">✗ <span id="liveWrong">0</span></span>
+          </div>
+        </div>
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-gradient-to-r from-indigo-600 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div id="questionCard" class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-8 shadow-sm space-y-6">
+        <!-- Rendered dynamically by JS -->
+      </div>
+
+      <!-- Navigation Footer -->
+      <div class="flex items-center justify-between gap-3">
+        <button
+          id="prevQBtn"
+          onclick="prevQuestion()"
+          class="px-5 py-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-sm transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+          ← Previous
+        </button>
+        <button
+          id="nextQBtn"
+          onclick="nextQuestion()"
+          class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition cursor-pointer"
+        >
+          Next Question →
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================= RESULTS SUMMARY VIEW ======================= -->
+    <section id="resultsView" class="hidden fade-in space-y-6">
+      <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-10 shadow-sm text-center space-y-6">
+        <div class="inline-flex items-center justify-center w-24 h-24 rounded-full bg-gradient-to-br from-indigo-600 to-emerald-500 text-white text-3xl font-extrabold shadow-lg">
+          <span id="finalPercent">0%</span>
+        </div>
+        <div>
+          <h2 id="resultHeading" class="text-2xl sm:text-3xl font-extrabold text-slate-900">Great Job!</h2>
+          <p id="resultSub" class="text-slate-500 text-sm sm:text-base mt-1">You completed your Grade 11 practice session.</p>
+        </div>
+
+        <!-- Breakdown Grid -->
+        <div id="breakdownGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto pt-2">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-4">
+          <button
+            id="retryMistakesBtn"
+            onclick="retryMistakes()"
+            class="hidden px-6 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-sm transition cursor-pointer"
+          >
+            ↺ Retry Mistakes (<span id="mistakeCount">0</span>)
+          </button>
+          <button
+            onclick="startQuiz()"
+            class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition cursor-pointer"
+          >
+            Restart Session
+          </button>
+          <button
+            onclick="goHome()"
+            class="px-6 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition cursor-pointer"
+          >
+            Back to Dashboard
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="py-5 text-center text-xs text-slate-400 border-t border-slate-200 bg-white">
+    Grade 11 English — First Semester Exam Practice · Reading Comprehension & Summary Making excluded for focused practice
+  </footer>
+
+  <script>
+    // =========================================================================
+    // QUESTION BANK: Kuwait Grade 11 First Term (2021–2026 + 2026–2027 Set Book)
+    // =========================================================================
+    const QUESTIONS = [
+      // ===================== 2025 / 2026 =====================
+      // Vocab MCQ
+      { id: '2526-v1', year: '2025/2026', section: 'vocab', type: 'mcq', source: 'past',
+        q: "Our English teacher promised to __________ the best essay on the school's website.",
+        options: ['desert', 'hike', 'converse', 'publish'], answer: 'publish',
+        keyword: "on the school's website",
+        arHint: "وعد معلم اللغة الإنجليزية أن ينشر أفضل مقال على موقع المدرسة." },
+      { id: '2526-v2', year: '2025/2026', section: 'vocab', type: 'mcq', source: 'past',
+        q: "After years of hard work, the company achieved __________ success in many world markets.",
+        options: ['financial', 'disposable', 'cardiac', 'irritated'], answer: 'financial',
+        keyword: "world markets",
+        arHint: "بعد سنوات من العمل الجاد، حققت الشركة نجاحاً مالياً في العديد من الأسواق العالمية." },
+      { id: '2526-v3', year: '2025/2026', section: 'vocab', type: 'mcq', source: 'past',
+        q: "We hired a famous designer to help decorate the __________ of our new house.",
+        options: ['fragrance', 'capacity', 'interior', 'empire'], answer: 'interior',
+        keyword: "decorate",
+        arHint: "استأجرنا مصمماً مشهوراً للمساعدة في تزيين الجزء الداخلي من منزلنا الجديد." },
+      { id: '2526-v4', year: '2025/2026', section: 'vocab', type: 'mcq', source: 'past',
+        q: "My aunt __________ welcomed the guests into her home with a warm smile.",
+        options: ['cordially', 'originally', 'meticulously', 'harshly'], answer: 'cordially',
+        keyword: "warm smile",
+        arHint: "رحبت عمتي بالضيوف بحرارة ولطف في منزلها بابتسامة دافئة." },
+      { id: '2526-v5', year: '2025/2026', section: 'vocab', type: 'mcq', source: 'past',
+        q: "My grandmother set a/an __________ on her mobile phone to take her medicine on time.",
+        options: ['distraction', 'nomad', 'reminder', 'impact'], answer: 'reminder',
+        keyword: "take her medicine on time",
+        arHint: "ضبطت جدتي تذكيراً على هاتفها المحمول لتناول دوائها في الوقت المحدد." },
+      // Vocab Fill-in
+      { id: '2526-f1', year: '2025/2026', section: 'vocab', type: 'fill', source: 'past',
+        q: "Signals and __________ messages can sometimes say more than words.",
+        bank: ['canopy', 'recognise', 'non-verbal', 'literacy', 'well-deserved', 'import'], answer: 'non-verbal',
+        keyword: "Signals",
+        arHint: "الإشارات والرسائل غير اللفظية قد تقول أحياناً أكثر من الكلمات." },
+      { id: '2526-f2', year: '2025/2026', section: 'vocab', type: 'fill', source: 'past',
+        q: "Kuwait has a high __________ rate of 96.5%; nearly all adults can read and write.",
+        bank: ['canopy', 'recognise', 'non-verbal', 'literacy', 'well-deserved', 'import'], answer: 'literacy',
+        keyword: "read and write",
+        arHint: "تتمتع الكويت بنسبة عالية في معرفة القراءة والكتابة (محو الأمية) تبلغ 96.5%." },
+      { id: '2526-f3', year: '2025/2026', section: 'vocab', type: 'fill', source: 'past',
+        q: "China and Japan __________ large quantities of oil from Gulf countries every year.",
+        bank: ['canopy', 'recognise', 'non-verbal', 'literacy', 'well-deserved', 'import'], answer: 'import',
+        keyword: "from Gulf countries",
+        arHint: "تستورد الصين واليابان كميات كبيرة من النفط من دول الخليج كل عام." },
+      { id: '2526-f4', year: '2025/2026', section: 'vocab', type: 'fill', source: 'past',
+        q: "After winning the race, the team needed a/an __________ break for three days.",
+        bank: ['canopy', 'recognise', 'non-verbal', 'literacy', 'well-deserved', 'import'], answer: 'well-deserved',
+        keyword: "After winning the race",
+        arHint: "بعد الفوز بالسباق، احتاج الفريق إلى استراحة مستحقة عن جدارة لمدة ثلاثة أيام." },
+      { id: '2526-f5', year: '2025/2026', section: 'vocab', type: 'fill', source: 'past',
+        q: "I couldn't __________ my friend in that old photo; he looked completely different.",
+        bank: ['canopy', 'recognise', 'non-verbal', 'literacy', 'well-deserved', 'import'], answer: 'recognise',
+        keyword: "looked completely different",
+        arHint: "لم أستطع التعرف على صديقي في تلك الصورة القديمة؛ لقد بدا مختلفاً تماماً." },
+      // Grammar MCQ
+      { id: '2526-g1', year: '2025/2026', section: 'grammar', type: 'mcq', source: 'past',
+        q: "Recently, gold prices have gone __________, so trading gold is a good way to make money.",
+        options: ['out', 'up', 'without', 'away'], answer: 'up',
+        keyword: "gone",
+        arHint: "في الآونة الأخيرة، ارتفعت أسعار الذهب.",
+        grammarTipAr: "الفعل المركب (go up) يعني يرتفع / يزيد." },
+      { id: '2526-g2', year: '2025/2026', section: 'grammar', type: 'mcq', source: 'past',
+        q: "It was still cool at this early time of the day though __________ sun was shining.",
+        options: ['the', 'a', 'an', 'no article'], answer: 'the',
+        keyword: "sun",
+        arHint: "كان الجو لا يزال بارداً رغم أن الشمس كانت مشرقة.",
+        grammarTipAr: "نستخدم أداة التعريف (the) مع الأشياء الفريدة الوحيدة في الكون مثل sun." },
+      { id: '2526-g3', year: '2025/2026', section: 'grammar', type: 'mcq', source: 'past',
+        q: "My family has lived in this house __________ 1995.",
+        options: ['yet', 'for', 'since', 'just'], answer: 'since',
+        keyword: "1995",
+        arHint: "عاشت عائلتي في هذا المنزل منذ عام 1995.",
+        grammarTipAr: "قاعدة since يأتي معها تاريخ محدد أو بداية مدة زمنية (مثل 1995) مع المضارع التام." },
+      { id: '2526-g4', year: '2025/2026', section: 'grammar', type: 'mcq', source: 'past',
+        q: "Don't __________ to drink enough water during the day.",
+        options: ['forgets', 'forget', 'forgetting', 'forgot'], answer: 'forget',
+        keyword: "Don't",
+        arHint: "لا تنسَ شرب كمية كافية من الماء خلال اليوم.",
+        grammarTipAr: "بعد (Don't) في صيغة النهي/الأمر نستخدم الفعل في المصدر (بدون إضافات)." },
+      // Grammar Do as required
+      { id: '2526-d1', year: '2025/2026', section: 'grammar', type: 'mcq', source: 'past',
+        q: "The family had packed their bags before they (leave) for the airport. (Correct the verb)",
+        options: [
+          'The family had packed their bags before they will leave for the airport.',
+          'The family had packed their bags before they left for the airport.',
+          'The family had packed their bags before they have left for the airport.'
+        ],
+        answer: 'The family had packed their bags before they left for the airport.',
+        keyword: "before",
+        arHint: "حزمت العائلة حقائبها قبل أن تغادر إلى المطار.",
+        grammarTipAr: "قاعدة before: يأتي قبلها ماضٍ تام (had + V3) وبعدها ماضٍ بسيط (V2) وهو left." },
+      { id: '2526-d2', year: '2025/2026', section: 'grammar', type: 'mcq', source: 'past',
+        q: "If he had listened carefully to the teacher, __________. (Complete)",
+        options: [
+          "If he had listened carefully to the teacher, he doesn't make any mistakes.",
+          "If he had listened carefully to the teacher, he won't have made any mistakes.",
+          "If he had listened carefully to the teacher, he wouldn't have made any mistakes."
+        ],
+        answer: "If he had listened carefully to the teacher, he wouldn't have made any mistakes.",
+        keyword: "If he had listened",
+        arHint: "لو أنه استمع جيداً للمعلم، لما ارتكب أي أخطاء.",
+        grammarTipAr: "الشرط الثالث (Type 3): If + had + V3 → النتيجة تكون would/wouldn't + have + V3." },
+      { id: '2526-d3', year: '2025/2026', section: 'grammar', type: 'mcq', source: 'past',
+        q: "The girl was a little nervous. She gave a great speech. (Join using: although)",
+        options: [
+          'The girl was a little nervous, she although gave a great speech.',
+          'Although the girl was a little nervous, she gave a great speech.',
+          'The girl was a little nervous, she gave a great speech although.'
+        ],
+        answer: 'Although the girl was a little nervous, she gave a great speech.',
+        keyword: "although",
+        arHint: "رغم أن الفتاة كانت متوترة قليلاً، إلا أنها ألقت خطاباً رائعاً.",
+        grammarTipAr: "نضع Although في بداية الجملة ويأتي بعدها فاعل + فعل مباشرة." },
+      { id: '2526-d4', year: '2025/2026', section: 'grammar', type: 'mcq', source: 'past',
+        q: "We aren't allowed to use mobile phones in class, __________? (Add a question tag)",
+        options: [
+          "We aren't allowed to use mobile phones in class, are we?",
+          "We aren't allowed to use mobile phones in class, do we?",
+          "We aren't allowed to use mobile phones in class, did we?"
+        ],
+        answer: "We aren't allowed to use mobile phones in class, are we?",
+        keyword: "aren't",
+        arHint: "لا يُسمح لنا باستخدام الهواتف في الصف، أليس كذلك؟",
+        grammarTipAr: "السؤال المذيل عكس الجملة: الجملة منفية بـ (aren't) إذن السؤال يكون مثبتاً (are we?)." },
+      // Set Book
+      { id: '2526-s1', year: '2025/2026', section: 'setbook', type: 'setbook', source: 'past',
+        q: "How are festivals important for any country?",
+        modelAnswer: "They help spread the culture of the country, are good for the national income, and promote tourism.",
+        keyword: "festivals important",
+        arHint: "تساعد في نشر ثقافة الدولة، وتعزز الدخل القومي، وتنشط السياحة." },
+      { id: '2526-s2', year: '2025/2026', section: 'setbook', type: 'setbook', source: 'past',
+        q: "What role does the Diwaniya play in Kuwaiti society?",
+        modelAnswer: "The Diwaniya reinforces strong ties among extended families and serves an important social and political function.",
+        keyword: "Diwaniya",
+        arHint: "تقوي الروابط الأسرية بين العائلات الممتدة وتؤدي دوراً اجتماعياً وسياسياً مهماً." },
+      { id: '2526-s3', year: '2025/2026', section: 'setbook', type: 'setbook', source: 'past',
+        q: "Why has coffee become popular in the Arab countries?",
+        modelAnswer: "Because it has an interesting taste and gives energy.",
+        keyword: "coffee become popular",
+        arHint: "لأن لها مذاقاً لذيذاً ومميزاً كما أنها تمنح الطاقة." },
+      { id: '2526-s4', year: '2025/2026', section: 'setbook', type: 'setbook', source: 'past',
+        q: "What are the barriers to effective communication?",
+        modelAnswer: "Having poor listening skills, defensiveness, improper gestures, and lack of eye contact.",
+        keyword: "barriers",
+        arHint: "ضعف مهارات الاستماع، الدفاع عن النفس، الإشارات غير المناسبة، وغياب التواصل البصري." },
+      { id: '2526-s5', year: '2025/2026', section: 'setbook', type: 'setbook', source: 'past',
+        q: "Why is writing so important to people?",
+        modelAnswer: "Because it is a practical method of communication and helps people express their feelings and thoughts.",
+        keyword: "writing so important",
+        arHint: "لأنها وسيلة عملية للتواصل وتساعد الناس على التعبير عن مشاعرهم وأفكارهم." },
+
+      // ===================== 2024 / 2025 =====================
+      { id: '2425-v1', year: '2024/2025', section: 'vocab', type: 'mcq', source: 'past',
+        q: "Athletes do regular exercise to __________ their physical fitness and wellbeing.",
+        options: ['swap', 'refill', 'commemorate', 'enhance'], answer: 'enhance',
+        keyword: "physical fitness",
+        arHint: "يمارس الرياضيون التمارين بانتظام لتعزيز لياقتهم البدنية وصحتهم." },
+      { id: '2425-v2', year: '2024/2025', section: 'vocab', type: 'mcq', source: 'past',
+        q: "Graduating from college is considered a significant __________ in one's life.",
+        options: ['literacy', 'fragrance', 'milestone', 'notepad'], answer: 'milestone',
+        keyword: "Graduating from college",
+        arHint: "يُعتبر التخرج من الجامعة حدثاً هاماً / نقطة تحول في حياة الإنسان." },
+      { id: '2425-v3', year: '2024/2025', section: 'vocab', type: 'mcq', source: 'past',
+        q: "Most people feel __________ and homesick when they move to a new city.",
+        options: ['unrivalled', 'lonesome', 'instant', 'precious'], answer: 'lonesome',
+        keyword: "homesick",
+        arHint: "يشعر معظم الناس بالوحدة والحنين إلى الوطن عندما ينتقلون إلى مدينة جديدة." },
+      { id: '2425-v4', year: '2024/2025', section: 'vocab', type: 'mcq', source: 'past',
+        q: "The airline will __________ passengers if their flights are delayed or cancelled.",
+        options: ['deem', 'hike', 'notify', 'enclose'], answer: 'notify',
+        keyword: "delayed or cancelled",
+        arHint: "ستقوم شركة الطيران بإبلاغ (إشعار) الركاب إذا تأخرت رحلاتهم أو أُلغيت." },
+      { id: '2425-v5', year: '2024/2025', section: 'vocab', type: 'mcq', source: 'past',
+        q: "When my grandmother visits us, we __________ around her to listen to her stories.",
+        options: ['embark', 'import', 'desert', 'gather'], answer: 'gather',
+        keyword: "around her",
+        arHint: "عندما تزورنا جدتي، نجتمع حولها للاستماع إلى قصصها." },
+      { id: '2425-f1', year: '2024/2025', section: 'vocab', type: 'fill', source: 'past',
+        q: "The __________ fireworks lit up the night sky with vibrant colours.",
+        bank: ['meticulously', 'disposable', 'roundabout', 'impact', 'dazzling', 'cordially'], answer: 'dazzling',
+        keyword: "fireworks lit up",
+        arHint: "أضاءت الألعاب النارية المبهرة سماء الليل بألوان زاهية." },
+      { id: '2425-f2', year: '2024/2025', section: 'vocab', type: 'fill', source: 'past',
+        q: "It is better to use __________ cups and plates when going camping.",
+        bank: ['meticulously', 'disposable', 'roundabout', 'impact', 'dazzling', 'cordially'], answer: 'disposable',
+        keyword: "when going camping",
+        arHint: "من الأفضل استخدام الأكواب والأطباق التي تُستعمل لمرة واحدة عند التخييم." },
+      { id: '2425-f3', year: '2024/2025', section: 'vocab', type: 'fill', source: 'past',
+        q: "The school principal __________ invited students' parents to a meeting.",
+        bank: ['meticulously', 'disposable', 'roundabout', 'impact', 'dazzling', 'cordially'], answer: 'cordially',
+        keyword: "invited students' parents",
+        arHint: "دعا مدير المدرسة أولياء أمور الطلاب بحرارة ولطف إلى اجتماع." },
+      { id: '2425-f4', year: '2024/2025', section: 'vocab', type: 'fill', source: 'past',
+        q: "Governments should work hard to reduce the __________ of climate change.",
+        bank: ['meticulously', 'disposable', 'roundabout', 'impact', 'dazzling', 'cordially'], answer: 'impact',
+        keyword: "climate change",
+        arHint: "يجب على الحكومات العمل بجد لتقليل تأثير تغير المناخ." },
+      { id: '2425-f5', year: '2024/2025', section: 'vocab', type: 'fill', source: 'past',
+        q: "Drivers should slow down when approaching a __________ to avoid accidents.",
+        bank: ['meticulously', 'disposable', 'roundabout', 'impact', 'dazzling', 'cordially'], answer: 'roundabout',
+        keyword: "Drivers should slow down",
+        arHint: "يجب على السائقين التمهل عند الاقتراب من الدوار لتجنب الحوادث." },
+      { id: '2425-g1', year: '2024/2025', section: 'grammar', type: 'mcq', source: 'past',
+        q: "By the time we arrived at the airport, the plane __________.",
+        options: ['will leave', 'had left', 'should leave', 'has left'], answer: 'had left',
+        keyword: "By the time",
+        arHint: "بحلول الوقت الذي وصلنا فيه إلى المطار، كانت الطائرة قد غادرت.",
+        grammarTipAr: "قاعدة By the time + ماضٍ بسيط (arrived) → الشق الثاني ماضٍ تام (had + V3)." },
+      { id: '2425-g2', year: '2024/2025', section: 'grammar', type: 'mcq', source: 'past',
+        q: "My friend __________ swim easily when he was in primary school.",
+        options: ['can', 'managed', 'able to', 'could'], answer: 'could',
+        keyword: "when he was",
+        arHint: "كان صديقي يستطيع السباحة بسهولة عندما كان في المدرسة الابتدائية.",
+        grammarTipAr: "نستخدم (could) للتعبير عن القدرة في الماضي (when he was)." },
+      { id: '2425-g3', year: '2024/2025', section: 'grammar', type: 'mcq', source: 'past',
+        q: "This book is suitable for __________ children and adults who love fictional stories.",
+        options: ['both', 'either', 'neither', 'or'], answer: 'both',
+        keyword: "and",
+        arHint: "هذا الكتاب مناسب لكل من الأطفال والبالغين.",
+        grammarTipAr: "الربط المتلازم: (both ... and) بمعنى كلاً من ... و..." },
+      { id: '2425-g4', year: '2024/2025', section: 'grammar', type: 'mcq', source: 'past',
+        q: "People all over the world have been using paper __________ the 2nd century.",
+        options: ['yet', 'since', 'just', 'for'], answer: 'since',
+        keyword: "the 2nd century",
+        arHint: "يستخدم الناس الورق في جميع أنحاء العالم منذ القرن الثاني.",
+        grammarTipAr: "نستخدم (since) قبل نقطة بداية زمنية محددة (القرن الثاني)." },
+      { id: '2425-d1', year: '2024/2025', section: 'grammar', type: 'mcq', source: 'past',
+        q: "If the employees had known about the meeting, they __________. (Complete)",
+        options: [
+          'If the employees had known about the meeting, they attend.',
+          'If the employees had known about the meeting, they will attend.',
+          'If the employees had known about the meeting, they would have attended.'
+        ],
+        answer: 'If the employees had known about the meeting, they would have attended.',
+        keyword: "had known",
+        arHint: "لو علم الموظفون بالاجتماع، لحضروا.",
+        grammarTipAr: "الشرط الثالث: If + had + V3 → would have + V3." },
+      { id: '2425-d2', year: '2024/2025', section: 'grammar', type: 'mcq', source: 'past',
+        q: "The student was nervous, but he gave an excellent presentation. (Join using: in spite of)",
+        options: [
+          'In spite of being nervous, the student gave an excellent presentation.',
+          'In spite of being nervous, but the student gave an excellent presentation.',
+          'In spite of the student was nervous, he gave an excellent presentation.'
+        ],
+        answer: 'In spite of being nervous, the student gave an excellent presentation.',
+        keyword: "in spite of",
+        arHint: "بالرغم من كونه متوتراً، قدم الطالب عرضاً ممتازاً.",
+        grammarTipAr: "يأتي بعد (In spite of) اسم أو فعل مضاف إليه (ing) ولا نستخدم (but) معها." },
+      { id: '2425-d3', year: '2024/2025', section: 'grammar', type: 'mcq', source: 'past',
+        q: "Hardly had I closed my eyes when the alarm (go off). (Correct the verb)",
+        options: [
+          'Hardly had I closed my eyes when the alarm goes off.',
+          'Hardly had I closed my eyes when the alarm is going off.',
+          'Hardly had I closed my eyes when the alarm went off.'
+        ],
+        answer: 'Hardly had I closed my eyes when the alarm went off.',
+        keyword: "Hardly had ... when",
+        arHint: "ما كدتُ أغمض عيني حتى انطلق المنبه.",
+        grammarTipAr: "قاعدة Hardly had ... when يأتي بعد when فعل في الماضي البسيط (went off)." },
+      { id: '2425-d4', year: '2024/2025', section: 'grammar', type: 'mcq', source: 'past',
+        q: "Let's go to the park and enjoy the weather, __________? (Add a question tag)",
+        options: [
+          "Let's go to the park and enjoy the weather, do we?",
+          "Let's go to the park and enjoy the weather, shall we?",
+          "Let's go to the park and enjoy the weather, are we?"
+        ],
+        answer: "Let's go to the park and enjoy the weather, shall we?",
+        keyword: "Let's",
+        arHint: "لنذهب إلى الحديقة ونستمتع بالطقس، أليس كذلك؟",
+        grammarTipAr: "السؤال المذيل الثابت مع الاقتراح (Let's) هو دائماً (shall we?)." },
+      { id: '2425-s1', year: '2024/2025', section: 'setbook', type: 'setbook', source: 'past',
+        q: "On which occasions do members of your family get together?",
+        modelAnswer: "They get together in Ramadan, Eid, Hajj, weddings and graduations.",
+        keyword: "occasions",
+        arHint: "يجتمعون في رمضان والعيد والحج وحفلات الزفاف والتخرج." },
+      { id: '2425-s2', year: '2024/2025', section: 'setbook', type: 'setbook', source: 'past',
+        q: "How important are Diwaniyas to Kuwaiti people?",
+        modelAnswer: "Diwaniyas reinforce strong ties between extended families and serve an important social and political function.",
+        keyword: "Diwaniyas",
+        arHint: "تقوي الروابط الأسرية وتؤدي دوراً اجتماعياً وسياسياً مهماً." },
+      { id: '2425-s3', year: '2024/2025', section: 'setbook', type: 'setbook', source: 'past',
+        q: "What are the characteristics of a good listener?",
+        modelAnswer: "A good listener should be patient, listen openly, listen carefully, and listen between the lines.",
+        keyword: "good listener",
+        arHint: "يجب أن يكون صبوراً، ويستمع بعقل منفتح، وينصت بعناية ويفهم ما بين السطور." },
+      { id: '2425-s4', year: '2024/2025', section: 'setbook', type: 'setbook', source: 'past',
+        q: "Why has writing become very important in the modern world?",
+        modelAnswer: "Because it helps us document and pass on information to each other in different ways.",
+        keyword: "writing",
+        arHint: "لأنها تساعدنا على توثيق المعلومات ونقلها للآخرين بطرق مختلفة." },
+      { id: '2425-s5', year: '2024/2025', section: 'setbook', type: 'setbook', source: 'past',
+        q: "What are the advantages of using mobile phones?",
+        modelAnswer: "Calling others, contacting friends, surfing the net, and sending and receiving emails.",
+        keyword: "advantages of using mobile phones",
+        arHint: "الاتصال بالآخرين، التواصل مع الأصدقاء، تصفح الإنترنت، وإرسال واستقبال الرسائل." },
+
+      // ===================== 2023 / 2024 =====================
+      { id: '2324-v1', year: '2023/2024', section: 'vocab', type: 'mcq', source: 'past',
+        q: "The sound of the __________ is usually heard in the traditional festivals of Scotland.",
+        options: ['adjustments', 'autographs', 'ballpoints', 'bagpipes'], answer: 'bagpipes',
+        keyword: "Scotland",
+        arHint: "يُسمع صوت مزمار القربة عادةً في المهرجانات التقليدية في اسكتلندا." },
+      { id: '2324-v2', year: '2023/2024', section: 'vocab', type: 'mcq', source: 'past',
+        q: "It is better to calm down and take a breath when one feels __________.",
+        options: ['patriotic', 'financial', 'mountainous', 'irritated'], answer: 'irritated',
+        keyword: "calm down",
+        arHint: "من الأفضل أن تهدأ وتأخذ نفساً عميقاً عندما تشعر بالانزعاج." },
+      { id: '2324-v3', year: '2023/2024', section: 'vocab', type: 'mcq', source: 'past',
+        q: "My father used to __________ a nice letter with some money to the poor.",
+        options: ['hike', 'enclose', 'dominate', 'converse'], answer: 'enclose',
+        keyword: "letter with some money",
+        arHint: "اعتاد والدي أن يرفق رسالة لطيفة مع بعض المال للفقراء." },
+      { id: '2324-v4', year: '2023/2024', section: 'vocab', type: 'mcq', source: 'past',
+        q: "The tough manager lost his position because he used to treat employees __________.",
+        options: ['harshly', 'originally', 'cordially', 'lately'], answer: 'harshly',
+        keyword: "tough manager",
+        arHint: "فقد المدير القاسي منصبه لأنه كان يعامل الموظفين بقسوة." },
+      { id: '2324-v5', year: '2023/2024', section: 'vocab', type: 'mcq', source: 'past',
+        q: "You need to __________ old clocks, otherwise they will stop working.",
+        options: ['block out', 'log on', 'wind up', 'rely on'], answer: 'wind up',
+        keyword: "old clocks",
+        arHint: "تحتاج إلى تعبئة الساعات القديمة وإلا ستتوقف عن العمل." },
+      { id: '2324-f1', year: '2023/2024', section: 'vocab', type: 'fill', source: 'past',
+        q: "If you enter the __________, give way to the traffic coming from the left.",
+        bank: ['dominant', 'modem', 'publishes', 'imports', 'roundabout', 'precious'], answer: 'roundabout',
+        keyword: "traffic coming from the left",
+        arHint: "إذا دخلت الدوار، أعطِ الأولوية للمرور القادم من اليسار." },
+      { id: '2324-f2', year: '2023/2024', section: 'vocab', type: 'fill', source: 'past',
+        q: "My uncle owns a/an __________ collection of paintings worth millions of dinars.",
+        bank: ['dominant', 'modem', 'publishes', 'imports', 'roundabout', 'precious'], answer: 'precious',
+        keyword: "worth millions",
+        arHint: "يمتلك عمي مجموعة ثمينة من اللوحات تساوي ملايين الدنانير." },
+      { id: '2324-f3', year: '2023/2024', section: 'vocab', type: 'fill', source: 'past',
+        q: "A powerful __________ is essential in all computer systems to connect to the internet.",
+        bank: ['dominant', 'modem', 'publishes', 'imports', 'roundabout', 'precious'], answer: 'modem',
+        keyword: "connect to the internet",
+        arHint: "المودم القوي ضروري في جميع أنظمة الحاسوب للاتصال بالإنترنت." },
+      { id: '2324-f4', year: '2023/2024', section: 'vocab', type: 'fill', source: 'past',
+        q: "Kuwait __________ cars, machinery and electronics from different countries.",
+        bank: ['dominant', 'modem', 'publishes', 'imports', 'roundabout', 'precious'], answer: 'imports',
+        keyword: "from different countries",
+        arHint: "تستورد الكويت السيارات والآلات والإلكترونيات من دول مختلفة." },
+      { id: '2324-f5', year: '2023/2024', section: 'vocab', type: 'fill', source: 'past',
+        q: "The Ministry of Culture __________ many interesting local magazines, like Al-Arabi.",
+        bank: ['dominant', 'modem', 'publishes', 'imports', 'roundabout', 'precious'], answer: 'publishes',
+        keyword: "local magazines",
+        arHint: "تنشر وزارة الثقافة العديد من المجلات المحلية الشيقة مثل العربي." },
+      { id: '2324-g1', year: '2023/2024', section: 'grammar', type: 'mcq', source: 'past',
+        q: "__________ we had collected the money, we decided to buy a chalet.",
+        options: ['After', 'Before', 'By the time', 'While'], answer: 'After',
+        keyword: "had collected",
+        arHint: "بعد أن جمعنا المال، قررنا شراء شاليه.",
+        grammarTipAr: "قاعدة After يأتي بعدها ماضٍ تام (had + V3) ثم ماضٍ بسيط (decided)." },
+      { id: '2324-g2', year: '2023/2024', section: 'grammar', type: 'mcq', source: 'past',
+        q: "If my mother hadn't woken me up, I __________ my flight.",
+        options: ['miss', 'would be missed', 'will miss', 'would have missed'], answer: 'would have missed',
+        keyword: "If my mother hadn't",
+        arHint: "لو لم توقظني أمي، لفاتتني رحلتي.",
+        grammarTipAr: "الشرط الثالث: If + had/hadn't + V3 → would have + V3." },
+      { id: '2324-g3', year: '2023/2024', section: 'grammar', type: 'mcq', source: 'past',
+        q: "The boys have been waiting for the bus __________ the early morning.",
+        options: ['since', 'for', 'yet', 'just'], answer: 'since',
+        keyword: "the early morning",
+        arHint: "ينتظر الأولاد الحافلة منذ الصباح الباكر.",
+        grammarTipAr: "نستخدم (since) مع بداية الفترة الزمنية (الصباح الباكر)." },
+      { id: '2324-g4', year: '2023/2024', section: 'grammar', type: 'mcq', source: 'past',
+        q: "It is __________ nice habit to send greetings to relatives and friends.",
+        options: ['a', 'an', 'the', 'no article'], answer: 'a',
+        keyword: "nice habit",
+        arHint: "إنها عادة لطيفة أن نرسل التحيات للأقارب والأصدقاء.",
+        grammarTipAr: "نستخدم (a) قبل الاسم المفرد النكرة الذي يبدأ بصوت ساكن (nice habit)." },
+      { id: '2324-d1', year: '2023/2024', section: 'grammar', type: 'mcq', source: 'past',
+        q: "My brother can speak five languages. (Make negative)",
+        options: [
+          "My brother doesn't speak five languages.",
+          "My brother couldn't speak five languages.",
+          "My brother can't speak five languages."
+        ],
+        answer: "My brother can't speak five languages.",
+        keyword: "can",
+        arHint: "أخي لا يستطيع التحدث بخمس لغات.",
+        grammarTipAr: "لنفي الفعل الناقص (can) نضع not فتصبح (can't)." },
+      { id: '2324-d2', year: '2023/2024', section: 'grammar', type: 'mcq', source: 'past',
+        q: "Jaber doesn't watch scary movies. Bader doesn't watch scary movies. (Join using: Neither ... nor)",
+        options: [
+          'Neither Jaber nor Bader watches scary movies.',
+          'Neither Jaber nor Bader watch scary movies.',
+          "Neither Jaber nor Bader doesn't watch scary movies."
+        ],
+        answer: 'Neither Jaber nor Bader watches scary movies.',
+        keyword: "Neither ... nor",
+        arHint: "لا جابر ولا بدر يشاهدان أفلام الرعب.",
+        grammarTipAr: "مع (Neither ... nor) يتبع الفعل الفاعل الأقرب (Bader مفرد ← watches) ولا نكرر النفي." },
+      { id: '2324-d3', year: '2023/2024', section: 'grammar', type: 'mcq', source: 'past',
+        q: "No sooner had the teacher arrived than the bell (ring). (Correct the verb)",
+        options: [
+          'No sooner had the teacher arrived than the bell rings.',
+          'No sooner had the teacher arrived than the bell rang.',
+          'No sooner had the teacher arrived than the bell is ringing.'
+        ],
+        answer: 'No sooner had the teacher arrived than the bell rang.',
+        keyword: "No sooner had ... than",
+        arHint: "ما إن وصل المعلم حتى رن الجرس.",
+        grammarTipAr: "بعد (than) في قاعدة (No sooner) يأتي الفعل في الماضي البسيط (rang)." },
+      { id: '2324-d4', year: '2023/2024', section: 'grammar', type: 'mcq', source: 'past',
+        q: "Let's go to the school library to make research, __________? (Add a question tag)",
+        options: [
+          "Let's go to the school library to make research, shall we?",
+          "Let's go to the school library to make research, do we?",
+          "Let's go to the school library to make research, are we?"
+        ],
+        answer: "Let's go to the school library to make research, shall we?",
+        keyword: "Let's",
+        arHint: "لنذهب إلى مكتبة المدرسة لإجراء بحث، أليس كذلك؟",
+        grammarTipAr: "مع (Let's) نستخدم دائماً (shall we?)." },
+      { id: '2324-s1', year: '2023/2024', section: 'setbook', type: 'setbook', source: 'past',
+        q: "What are the common uses of mobile phones?",
+        modelAnswer: "Communication, surfing the internet, sending messages, planning work agenda, and using maps.",
+        keyword: "uses of mobile phones",
+        arHint: "التواصل، تصفح الإنترنت، إرسال الرسائل، تنظيم جدول العمل، واستخدام الخرائط." },
+      { id: '2324-s2', year: '2023/2024', section: 'setbook', type: 'setbook', source: 'past',
+        q: "How is writing important for human beings?",
+        modelAnswer: "Writing helped human beings in documenting and passing information and in recording their history.",
+        keyword: "writing important",
+        arHint: "ساعدت الكتابة البشر في توثيق المعلومات ونقلها وتسجيل تاريخهم." },
+      { id: '2324-s3', year: '2023/2024', section: 'setbook', type: 'setbook', source: 'past',
+        q: "What factors could cause poor listening skills?",
+        modelAnswer: "Distraction, interruption, lack of interest, and disagreement with the speaker.",
+        keyword: "poor listening",
+        arHint: "التشتت، المقاطعة، قلة الاهتمام، والاختلاف مع المتحدث." },
+      { id: '2324-s4', year: '2023/2024', section: 'setbook', type: 'setbook', source: 'past',
+        q: "Why do people go to coffee houses?",
+        modelAnswer: "For business, chatting, meeting people, and studying.",
+        keyword: "coffee houses",
+        arHint: "للأعمال، الدردشة، مقابلة الناس، والدراسة." },
+      { id: '2324-s5', year: '2023/2024', section: 'setbook', type: 'setbook', source: 'past',
+        q: "In what way are family celebrations important?",
+        modelAnswer: "They are a good chance for gathering, discussing family issues, and sharing happy and sad events.",
+        keyword: "family celebrations",
+        arHint: "فرصة جيدة للاجتماع، مناقشة أمور الأسرة، ومشاركة المناسبات السعيدة والحزينة." },
+
+      // ===================== 2022 / 2023 =====================
+      { id: '2223-v1', year: '2022/2023', section: 'vocab', type: 'mcq', source: 'past',
+        q: "Global warming has a dramatic __________ on different aspects of life all over the world.",
+        options: ['impact', 'autograph', 'nomad', 'empire'], answer: 'impact',
+        keyword: "dramatic",
+        arHint: "للاحتباس الحراري تأثير كبير على مختلف جوانب الحياة حول العالم." },
+      { id: '2223-v2', year: '2022/2023', section: 'vocab', type: 'mcq', source: 'past',
+        q: "Before the oil boom, our ancestors __________ different goods from India.",
+        options: ['pasted', 'published', 'imported', 'deemed'], answer: 'imported',
+        keyword: "from India",
+        arHint: "قبل طفرة النفط، استورد أجدادنا بضائع مختلفة من الهند." },
+      { id: '2223-v3', year: '2022/2023', section: 'vocab', type: 'mcq', source: 'past',
+        q: "Time is __________. We must do our best to manage it wisely and effectively.",
+        options: ['precious', 'cardiac', 'decaffeinated', 'irritated'], answer: 'precious',
+        keyword: "manage it wisely",
+        arHint: "الوقت ثمين. يجب أن نبذل قصارى جهدنا لإدارته بحكمة." },
+      { id: '2223-v4', year: '2022/2023', section: 'vocab', type: 'mcq', source: 'past',
+        q: "Formal letters and emails should be well-written and __________ revised before sending.",
+        options: ['originally', 'harshly', 'lately', 'meticulously'], answer: 'meticulously',
+        keyword: "revised",
+        arHint: "يجب أن تكون الرسائل الرسمية مكتوبة جيداً ومُراجعة بدقة قبل إرسالها." },
+      { id: '2223-v5', year: '2022/2023', section: 'vocab', type: 'mcq', source: 'past',
+        q: "A successful relationship always __________ understanding, respect and appreciation.",
+        options: ['meets up', 'logs on', 'relies on', 'winds up'], answer: 'relies on',
+        keyword: "understanding, respect",
+        arHint: "تعتمد العلاقة الناجحة دائماً على التفاهم والاحترام والتقدير." },
+      { id: '2223-f1', year: '2022/2023', section: 'vocab', type: 'fill', source: 'past',
+        q: "Raising __________ levels among adults is of great importance for the government.",
+        bank: ['attestation', 'launch', 'mountainous', 'touching', 'literacy', 'socialise'], answer: 'literacy',
+        keyword: "among adults",
+        arHint: "رفع مستويات محو الأمية (القراءة والكتابة) بين الكبار مهم جداً للحكومة." },
+      { id: '2223-f2', year: '2022/2023', section: 'vocab', type: 'fill', source: 'past',
+        q: "You need a/an __________ of your high school certificate to gain a college scholarship.",
+        bank: ['attestation', 'launch', 'mountainous', 'touching', 'literacy', 'socialise'], answer: 'attestation',
+        keyword: "high school certificate",
+        arHint: "تحتاج إلى تصديق (إثبات) لشهادة الثانوية العامة للحصول على منحة جامعية." },
+      { id: '2223-f3', year: '2022/2023', section: 'vocab', type: 'fill', source: 'past',
+        q: "Last night's play was so __________ that I could not leave before watching the last scene.",
+        bank: ['attestation', 'launch', 'mountainous', 'touching', 'literacy', 'socialise'], answer: 'touching',
+        keyword: "last night's play",
+        arHint: "كانت مسرحية الليلة الماضية مؤثرة جداً لدرجة أنني لم أستطع المغادرة." },
+      { id: '2223-f4', year: '2022/2023', section: 'vocab', type: 'fill', source: 'past',
+        q: "In addition to its educational role, a school is a place to __________ and make new friends.",
+        bank: ['attestation', 'launch', 'mountainous', 'touching', 'literacy', 'socialise'], answer: 'socialise',
+        keyword: "make new friends",
+        arHint: "المدرسة مكان للتواصل الاجتماعي وتكوين صداقات جديدة." },
+      { id: '2223-f5', year: '2022/2023', section: 'vocab', type: 'fill', source: 'past',
+        q: "Kuwait TV will __________ a broadcasting programme about the advantages of sport soon.",
+        bank: ['attestation', 'launch', 'mountainous', 'touching', 'literacy', 'socialise'], answer: 'launch',
+        keyword: "programme",
+        arHint: "سيُطلق تلفزيون الكويت برنامجاً عن فوائد الرياضة قريباً." },
+      { id: '2223-g1', year: '2022/2023', section: 'grammar', type: 'mcq', source: 'past',
+        q: "The demand for advanced electric cars has gone __________ in recent years.",
+        options: ['up', 'away', 'without', 'out'], answer: 'up',
+        keyword: "gone",
+        arHint: "ارتفع الطلب على السيارات الكهربائية المتطورة في السنوات الأخيرة.",
+        grammarTipAr: "الفعل المركب (go up) يعني يرتفع أو يزيد." },
+      { id: '2223-g2', year: '2022/2023', section: 'grammar', type: 'mcq', source: 'past',
+        q: "__________ her old age, my grandmother is keen on cooking traditional dishes for us.",
+        options: ['Although', 'However', 'But', 'In spite of'], answer: 'In spite of',
+        keyword: "her old age",
+        arHint: "بالرغم من كبر سنها، تحرص جدتي على طهي الأطباق التقليدية لنا.",
+        grammarTipAr: "نستخدم (In spite of) قبل الاسم (her old age) وليس قبل الجملة الكاملة." },
+      { id: '2223-g3', year: '2022/2023', section: 'grammar', type: 'mcq', source: 'past',
+        q: "All the members __________ to an agreement by the time the meeting ended.",
+        options: ['come', 'have come', 'are coming', 'had come'], answer: 'had come',
+        keyword: "by the time",
+        arHint: "توصل جميع الأعضاء إلى اتفاق بحلول وقت انتهاء الاجتماع.",
+        grammarTipAr: "مع (by the time + ماضٍ بسيط) نستخدم الماضي التام (had + V3)." },
+      { id: '2223-g4', year: '2022/2023', section: 'grammar', type: 'mcq', source: 'past',
+        q: "__________ football teams will take part in Qatar's FIFA World Cup 2022.",
+        options: ['An', 'A', 'Many', 'Much'], answer: 'Many',
+        keyword: "football teams",
+        arHint: "ستشارك العديد من فرق كرة القدم في كأس العالم.",
+        grammarTipAr: "كلمة (teams) اسم جمع معدود، لذا نستخدم معها (Many)." },
+      { id: '2223-d1', year: '2022/2023', section: 'grammar', type: 'mcq', source: 'past',
+        q: "Building new roads and bridges solves the traffic problem, __________? (Add a question tag)",
+        options: [
+          "Building new roads and bridges solves the traffic problem, isn't it?",
+          "Building new roads and bridges solves the traffic problem, doesn't it?",
+          "Building new roads and bridges solves the traffic problem, don't they?"
+        ],
+        answer: "Building new roads and bridges solves the traffic problem, doesn't it?",
+        keyword: "solves",
+        arHint: "بناء طرق وجسور جديدة يحل مشكلة المرور، أليس كذلك؟",
+        grammarTipAr: "الفعل (solves) مضارع بسيط مع فاعل مفرد (Building) ← نستخدم (doesn't it?)." },
+      { id: '2223-d2', year: '2022/2023', section: 'grammar', type: 'mcq', source: 'past',
+        q: "My brother (work) on the school project since last Sunday morning. (Correct the verb)",
+        options: [
+          'My brother would work on the school project since last Sunday morning.',
+          'My brother will be working on the school project since last Sunday morning.',
+          'My brother has been working on the school project since last Sunday morning.'
+        ],
+        answer: 'My brother has been working on the school project since last Sunday morning.',
+        keyword: "since last Sunday",
+        arHint: "يعمل أخي على المشروع المدرسي منذ صباح الأحد الماضي.",
+        grammarTipAr: "مع (since) واستمرار الحدث نستخدم المضارع التام المستمر (has been + V-ing)." },
+      { id: '2223-d3', year: '2022/2023', section: 'grammar', type: 'mcq', source: 'past',
+        q: "My cousin did not call. He did not even send a text message. (Join using: neither ... nor)",
+        options: [
+          'My cousin neither called nor even sent a text message.',
+          'Neither called my cousin nor even sent a text message.',
+          'My cousin did not neither call nor even sent a text message.'
+        ],
+        answer: 'My cousin neither called nor even sent a text message.',
+        keyword: "neither ... nor",
+        arHint: "ابن عمي لم يتصل ولم يرسل حتى رسالة نصية.",
+        grammarTipAr: "نحذف (did not) ونحول الفعل للماضي ونضع (neither ... nor) بين الفعلين." },
+      { id: '2223-d4', year: '2022/2023', section: 'grammar', type: 'mcq', source: 'past',
+        q: "If you had conducted a survey, __________. (Complete)",
+        options: [
+          'If you had conducted a survey, you prove the power of social media.',
+          'If you had conducted a survey, you will prove the power of social media.',
+          'If you had conducted a survey, you would have proved the power of social media.'
+        ],
+        answer: 'If you had conducted a survey, you would have proved the power of social media.',
+        keyword: "had conducted",
+        arHint: "لو أجريت استبياناً، لأثبت قوة وسائل التواصل الاجتماعي.",
+        grammarTipAr: "الشرط الثالث: If + had + V3 → would have + V3." },
+      { id: '2223-s1', year: '2022/2023', section: 'setbook', type: 'setbook', source: 'past',
+        q: "Why is Hala February Festival considered a patriotic event?",
+        modelAnswer: "Because it coincides with the National Day and the Liberation Day of Kuwait.",
+        keyword: "Hala February",
+        arHint: "لأنه يتزامن مع العيد الوطني وعيد التحرير في الكويت." },
+      { id: '2223-s2', year: '2022/2023', section: 'setbook', type: 'setbook', source: 'past',
+        q: "How can you make a family celebration a memorable one?",
+        modelAnswer: "By inviting relatives and family members for food, taking photos, and recording videos.",
+        keyword: "memorable",
+        arHint: "بدعوة الأقارب وأفراد العائلة للطعام، والتقاط الصور، وتسجيل الفيديوهات." },
+      { id: '2223-s3', year: '2022/2023', section: 'setbook', type: 'setbook', source: 'past',
+        q: "What is the role of the Diwaniya in the social life of the Kuwaitis?",
+        modelAnswer: "It is a meeting place where conversations, discussions and transactions take place, reinforcing strong ties.",
+        keyword: "Diwaniya",
+        arHint: "مكان التقاء تجري فيه المحادثات والنقاشات وتقوى فيه الروابط الاجتماعية." },
+      { id: '2223-s4', year: '2022/2023', section: 'setbook', type: 'setbook', source: 'past',
+        q: "Why should people be good listeners when they communicate?",
+        modelAnswer: "Because it helps solve many problems, see the world through others' eyes, and enhance empathy.",
+        keyword: "good listeners",
+        arHint: "لأنه يساعد على حل المشاكل، ورؤية العالم بعيون الآخرين، وتعزيز التعاطف." },
+      { id: '2223-s5', year: '2022/2023', section: 'setbook', type: 'setbook', source: 'past',
+        q: "What are the different purposes of using writing?",
+        modelAnswer: "To document and pass on information, communicate economic information, record history, and present art forms.",
+        keyword: "purposes of using writing",
+        arHint: "توثيق ونقل المعلومات، تسجيل التاريخ والحياة اليومية، وتقديم أشكال فنية." },
+
+      // ===================== 2021 / 2022 =====================
+      { id: '2122-v1', year: '2021/2022', section: 'vocab', type: 'mcq', source: 'past',
+        q: "Arabic coffee is famous for its strong flavour as it is spiced with __________.",
+        options: ['stream', 'cardamom', 'insult', 'wordsmith'], answer: 'cardamom',
+        keyword: "Arabic coffee",
+        arHint: "تشتهر القهوة العربية بنكهتها القوية لأنها تُتبل بالهيل." },
+      { id: '2122-v2', year: '2021/2022', section: 'vocab', type: 'mcq', source: 'past',
+        q: "Wearing a pair of jeans and a T-shirt is not appropriate for a/an __________ meeting.",
+        options: ['formal', 'irritated', 'flattering', 'preoccupied'], answer: 'formal',
+        keyword: "jeans and a T-shirt",
+        arHint: "ارتداء الجينز والقميص غير مناسب لاجتماع رسمي." },
+      { id: '2122-v3', year: '2021/2022', section: 'vocab', type: 'mcq', source: 'past',
+        q: "Those who suffer from poor hearing find it hard to __________ speaking skills.",
+        options: ['import', 'enclose', 'desert', 'acquire'], answer: 'acquire',
+        keyword: "speaking skills",
+        arHint: "يجد من يعانون من ضعف السمع صعوبة في اكتساب مهارات التحدث." },
+      { id: '2122-v4', year: '2021/2022', section: 'vocab', type: 'mcq', source: 'past',
+        q: "The skyscraper in front of my house __________ my view of the sea.",
+        options: ['takes part in', 'logs on', 'blocks out', 'winds up'], answer: 'blocks out',
+        keyword: "view of the sea",
+        arHint: "ناطحة السحاب أمام منزلي تحجب عني رؤية البحر." },
+      { id: '2122-v5', year: '2021/2022', section: 'vocab', type: 'mcq', source: 'past',
+        q: "The __________ beauty of diamonds always attracts the attention of women.",
+        options: ['decaffeinated', 'eldest', 'cardiac', 'dazzling'], answer: 'dazzling',
+        keyword: "beauty of diamonds",
+        arHint: "الجمال المبهر للألماس يجذب دائماً انتباه النساء." },
+      { id: '2122-f1', year: '2021/2022', section: 'vocab', type: 'fill', source: 'past',
+        q: "The manager of this famous __________ of stores announced the opening of a new branch.",
+        bank: ['nomads', 'cordially', 'chain', 'dominate', 'gradually', 'deem'], answer: 'chain',
+        keyword: "stores",
+        arHint: "أعلن مدير سلسلة المتاجر الشهيرة هذه عن افتتاح فرع جديد." },
+      { id: '2122-f2', year: '2021/2022', section: 'vocab', type: 'fill', source: 'past',
+        q: "All the firemen who put out the huge fire were __________ received by the people.",
+        bank: ['nomads', 'cordially', 'chain', 'dominate', 'gradually', 'deem'], answer: 'cordially',
+        keyword: "received by the people",
+        arHint: "تم استقبال جميع رجال الإطفاء بحرارة ولطف من قبل الناس." },
+      { id: '2122-f3', year: '2021/2022', section: 'vocab', type: 'fill', source: 'past',
+        q: "The sun is __________ rising up reflecting its light on the waves of the blue sea.",
+        bank: ['nomads', 'cordially', 'chain', 'dominate', 'gradually', 'deem'], answer: 'gradually',
+        keyword: "rising up",
+        arHint: "تشرق الشمس تدريجياً عاكسةً ضوءها على أمواج البحر الأزرق." },
+      { id: '2122-f4', year: '2021/2022', section: 'vocab', type: 'fill', source: 'past',
+        q: "In the past, __________ used to travel from place to place looking for water sources.",
+        bank: ['nomads', 'cordially', 'chain', 'dominate', 'gradually', 'deem'], answer: 'nomads',
+        keyword: "travel from place to place",
+        arHint: "في الماضي، اعتاد البدو الرحل التنقل من مكان إلى آخر بحثاً عن الماء." },
+      { id: '2122-f5', year: '2021/2022', section: 'vocab', type: 'fill', source: 'past',
+        q: "Some people who like collecting old things __________ rare old stamps to be valuable.",
+        bank: ['nomads', 'cordially', 'chain', 'dominate', 'gradually', 'deem'], answer: 'deem',
+        keyword: "rare old stamps",
+        arHint: "يعتبر بعض محبي جمع الأشياء القديمة الطوابع النادرة ذات قيمة عالية." },
+      { id: '2122-g1', year: '2021/2022', section: 'grammar', type: 'mcq', source: 'past',
+        q: "Although my friend tried as hard as he __________, he didn't pass the driving test.",
+        options: ['can', 'could', 'is able to', 'managed to'], answer: 'could',
+        keyword: "tried",
+        arHint: "رغم أن صديقي حاول بأقصى ما يستطيع، لم ينجح في اختبار القيادة.",
+        grammarTipAr: "لأن الجملة في الماضي (tried) نستخدم (could)." },
+      { id: '2122-g2', year: '2021/2022', section: 'grammar', type: 'mcq', source: 'past',
+        q: "By the time we arrived at work, we discovered that somebody __________ into the office.",
+        options: ['had broken', 'break', 'breaks', 'has broken'], answer: 'had broken',
+        keyword: "By the time",
+        arHint: "بحلول وقت وصولنا إلى العمل، اكتشفنا أن شخصاً ما اقتحم المكتب.",
+        grammarTipAr: "مع (By the time + ماضٍ بسيط) نستخدم الماضي التام (had + V3)." },
+      { id: '2122-g3', year: '2021/2022', section: 'grammar', type: 'mcq', source: 'past',
+        q: "__________ proper diet and exercise are important for your health.",
+        options: ['Either', 'Neither', 'But', 'Both'], answer: 'Both',
+        keyword: "and",
+        arHint: "كل من النظام الغذائي السليم والتمارين الرياضية مهمان لصحتك.",
+        grammarTipAr: "الربط المتلازم مع (and) وفعل الجمع (are) هو (Both)." },
+      { id: '2122-g4', year: '2021/2022', section: 'grammar', type: 'mcq', source: 'past',
+        q: "My mother is in __________ kitchen preparing lunch.",
+        options: ['a', 'an', 'the', 'no article'], answer: 'the',
+        keyword: "kitchen",
+        arHint: "أمي في المطبخ تحضر الغداء.",
+        grammarTipAr: "نستخدم (the) مع الأماكن المحددة والمعروفة في المنزل مثل (the kitchen)." },
+      { id: '2122-d1', year: '2021/2022', section: 'grammar', type: 'mcq', source: 'past',
+        q: "If there had been a mountain in Kuwait, I __________. (Complete)",
+        options: [
+          'If there had been a mountain in Kuwait, I would have climbed it.',
+          'If there had been a mountain in Kuwait, I would climb it.',
+          'If there had been a mountain in Kuwait, I will climb it.'
+        ],
+        answer: 'If there had been a mountain in Kuwait, I would have climbed it.',
+        keyword: "If there had been",
+        arHint: "لو كان هناك جبل في الكويت، لتسلقته.",
+        grammarTipAr: "الشرط الثالث: If + had + V3 → would have + V3." },
+      { id: '2122-d2', year: '2021/2022', section: 'grammar', type: 'mcq', source: 'past',
+        q: "My grandfather is very old, but he looks fit and healthy. (Join using: In spite of)",
+        options: [
+          'In spite of being very old, but my grandfather looks fit and healthy.',
+          'In spite of being very old, my grandfather looks fit and healthy.',
+          'My grandfather is very old, in spite of he looks fit and healthy.'
+        ],
+        answer: 'In spite of being very old, my grandfather looks fit and healthy.',
+        keyword: "In spite of",
+        arHint: "بالرغم من كبر سنه، يبدو جدي لائقاً وبصحة جيدة.",
+        grammarTipAr: "بعد (In spite of) يأتي (being + صفة) ونحذف كلمة (but)." },
+      { id: '2122-d3', year: '2021/2022', section: 'grammar', type: 'mcq', source: 'past',
+        q: "My sister (decorate) her room since 7 o'clock in the morning. (Correct the verb)",
+        options: [
+          'My sister decorates her room since 7 o\'clock in the morning.',
+          'My sister had decorated her room since 7 o\'clock in the morning.',
+          'My sister has been decorating her room since 7 o\'clock in the morning.'
+        ],
+        answer: 'My sister has been decorating her room since 7 o\'clock in the morning.',
+        keyword: "since 7 o'clock",
+        arHint: "تقوم أختي بتزيين غرفتها منذ الساعة السابعة صباحاً.",
+        grammarTipAr: "مع (since) واستمرار الحدث نستخدم المضارع التام المستمر (has been decorating)." },
+      { id: '2122-d4', year: '2021/2022', section: 'grammar', type: 'mcq', source: 'past',
+        q: "After we had left the house, it started to rain. (Use: No sooner ... than)",
+        options: [
+          'No sooner we left the house than it started to rain.',
+          'No sooner we had left the house than it started to rain.',
+          'No sooner had we left the house than it started to rain.'
+        ],
+        answer: 'No sooner had we left the house than it started to rain.',
+        keyword: "No sooner ... than",
+        arHint: "ما إن غادرنا المنزل حتى بدأت تمطر.",
+        grammarTipAr: "عند البدء بـ (No sooner) نقدم (had) على الفاعل (No sooner had we left ... than)." },
+      { id: '2122-s1', year: '2021/2022', section: 'setbook', type: 'setbook', source: 'past',
+        q: "Hala February festival is considered a patriotic event. Why?",
+        modelAnswer: "It coincides with the National Day and the Liberation Day of Kuwait.",
+        keyword: "Hala February",
+        arHint: "لأنه يتزامن مع العيد الوطني وعيد التحرير لدولة الكويت." },
+      { id: '2122-s2', year: '2021/2022', section: 'setbook', type: 'setbook', source: 'past',
+        q: "Why is it important for the family members to meet on occasions?",
+        modelAnswer: "To strengthen family ties and spread love.",
+        keyword: "family members",
+        arHint: "لتقوية الروابط الأسرية ونشر المحبة." },
+      { id: '2122-s3', year: '2021/2022', section: 'setbook', type: 'setbook', source: 'past',
+        q: "Why do people go to coffee houses nowadays?",
+        modelAnswer: "To do business, chat with each other, meet friends, have drinks, and spend free time.",
+        keyword: "coffee houses",
+        arHint: "لأداء الأعمال، الدردشة، مقابلة الأصدقاء، تناول المشروبات، وقضاء وقت الفراغ." },
+      { id: '2122-s4', year: '2021/2022', section: 'setbook', type: 'setbook', source: 'past',
+        q: "Which barrier to effective communication is the most important?",
+        modelAnswer: "Poor listening skills, improper use of questions, making assumptions, and contradicting non-verbal signals.",
+        keyword: "barrier",
+        arHint: "ضعف مهارات الاستماع، سوء استخدام الأسئلة، الافتراضات، وتناقض الإشارات غير اللفظية." },
+      { id: '2122-s5', year: '2021/2022', section: 'setbook', type: 'setbook', source: 'past',
+        q: "In what way is the Arabic alphabet different from the Roman alphabet?",
+        modelAnswer: "It's written from right to left, has 28 letters, and has different sounds.",
+        keyword: "Arabic alphabet",
+        arHint: "تُكتب من اليمين إلى اليسار، وتتكون من 28 حرفاً، ولها أصوات مختلفة." },
+
+      // ===================== 2026–2027 TEST BANK ADDITIONS =====================
+      { id: '2627-tb-s1', year: '2026/2027', section: 'setbook', type: 'setbook', source: 'bank',
+        q: "How do you celebrate a festival?",
+        modelAnswer: "I attend carnivals and fireworks displays.",
+        keyword: "celebrate a festival",
+        arHint: "أحضر الكرنفالات وعروض الألعاب النارية." },
+      { id: '2627-tb-s2', year: '2026/2027', section: 'setbook', type: 'setbook', source: 'bank',
+        q: "Why do countries around the world have festivals?",
+        modelAnswer: "To attract visitors and increase their national income.",
+        keyword: "have festivals",
+        arHint: "لجذب الزوار وزيادة دخلها القومي." }
+    ];
+
+    // ===================== APP STATE =====================
+    let selectedMode = 'past';      // 'past' | 'bank' | 'shuffled' | 'easy'
+    let selectedYear = 'ALL';       // 'ALL' | '2025/2026' | ...
+    let selectedArea = 'ALL';       // 'ALL' | 'vocab' | 'grammar' | 'setbook'
+
+    let currentQuestions = [];
+    let currentIndex = 0;
+    let userAnswers = {};           // { qId: { answer, isCorrect } }
+    let mistakesList = [];
+
+    // ===================== HELPERS =====================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function highlightKeyword(text, keyword) {
+      if (!keyword || selectedMode !== 'easy') return text;
+      const re = new RegExp(`(${escapeRegExp(keyword)})`, 'gi');
+      return text.replace(re, '<mark class="keyword-clue">$1</mark>');
+    }
+
+    function modeLabel(mode) {
+      const map = {
+        past: 'Past 5 Final Exams',
+        bank: '2026–2027 Test Bank',
+        shuffled: 'Ultimate Shuffled Mix',
+        easy: 'Easy / Confidence Mode (EN + عربي)'
+      };
+      return map[mode] || mode;
+    }
+
+    function areaLabel(area) {
+      const map = {
+        ALL: 'ALL Sections',
+        vocab: 'Vocabulary Only',
+        grammar: 'Grammar Only',
+        setbook: 'Set Book Only'
+      };
+      return map[area] || area;
+    }
+
+    function updateSummary() {
+      const yrText = selectedMode === 'past' ? ` (${selectedYear === 'ALL' ? 'All 5 Years' : selectedYear})` : '';
+      document.getElementById('selectionSummary').textContent = `${modeLabel(selectedMode)}${yrText} · ${areaLabel(selectedArea)}`;
+    }
+
+    // ===================== DASHBOARD CONTROLS =====================
+    function selectMode(mode) {
+      selectedMode = mode;
+      document.querySelectorAll('.mode-card').forEach(btn => {
+        const active = btn.dataset.mode === mode;
+        btn.classList.toggle('border-indigo-600', active);
+        btn.classList.toggle('bg-indigo-50/30', active);
+        btn.classList.toggle('border-slate-200', !active);
+      });
+      document.getElementById('yearSelectorBox').classList.toggle('hidden', mode !== 'past');
+      updateSummary();
+    }
+
+    function selectYear(year) {
+      selectedYear = year;
+      document.querySelectorAll('.year-pill').forEach(btn => {
+        const active = btn.dataset.year === year;
+        btn.className = active
+          ? 'year-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white cursor-pointer transition'
+          : 'year-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-indigo-50 cursor-pointer transition';
+      });
+      updateSummary();
+    }
+
+    function selectArea(area) {
+      selectedArea = area;
+      document.querySelectorAll('.area-pill').forEach(btn => {
+        const active = btn.dataset.area === area;
+        btn.className = active
+          ? 'area-pill px-5 py-3 rounded-2xl text-sm font-bold bg-emerald-600 text-white shadow-sm cursor-pointer transition'
+          : 'area-pill px-5 py-3 rounded-2xl text-sm font-bold bg-white text-slate-700 border-2 border-slate-200 hover:border-emerald-400 cursor-pointer transition';
+      });
+      updateSummary();
+    }
+
+    function goHome() {
+      document.getElementById('homeView').classList.remove('hidden');
+      document.getElementById('quizView').classList.add('hidden');
+      document.getElementById('resultsView').classList.add('hidden');
+      document.getElementById('backBtn').classList.add('hidden');
+      document.getElementById('backBtn').classList.remove('flex');
+    }
+
+    // ===================== QUIZ ENGINE =====================
+    function buildQuestionSet() {
+      let pool = [];
+      if (selectedMode === 'past') {
+        pool = QUESTIONS.filter(q => q.source === 'past' && (selectedYear === 'ALL' || q.year === selectedYear));
+      } else if (selectedMode === 'bank') {
+        // Test Bank mode: 2026-2027 additions + core Vocab & Grammar exam bank
+        const bankSetbook = QUESTIONS.filter(q => q.source === 'bank');
+        const corePast = QUESTIONS.filter(q => q.source === 'past' && q.section !== 'setbook' && q.year === '2025/2026');
+        pool = [...bankSetbook, ...corePast, ...QUESTIONS.filter(q => q.source === 'past' && q.section === 'setbook' && q.year === '2025/2026')];
+      } else {
+        // Shuffled or Easy Mode
+        pool = shuffleArray(QUESTIONS);
+      }
+
+      if (selectedArea !== 'ALL') {
+        pool = pool.filter(q => q.section === selectedArea);
+      }
+      return pool;
+    }
+
+    function startQuiz(customList = null) {
+      currentQuestions = customList ? customList : buildQuestionSet();
+      currentIndex = 0;
+      userAnswers = {};
+      mistakesList = [];
+
+      document.getElementById('homeView').classList.add('hidden');
+      document.getElementById('resultsView').classList.add('hidden');
+      document.getElementById('quizView').classList.remove('hidden');
+      document.getElementById('backBtn').classList.remove('hidden');
+      document.getElementById('backBtn').classList.add('flex');
+
+      const badge = document.getElementById('quizModeBadge');
+      badge.textContent = modeLabel(selectedMode);
+      badge.className = selectedMode === 'easy'
+        ? 'px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold'
+        : 'px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold';
+
+      renderQuestion();
+    }
+
+    function updateLiveStats() {
+      let c = 0, w = 0;
+      Object.values(userAnswers).forEach(entry => {
+        if (entry.isCorrect) c++; else w++;
+      });
+      document.getElementById('liveCorrect').textContent = c;
+      document.getElementById('liveWrong').textContent = w;
+    }
+
+    function renderQuestion() {
+      const q = currentQuestions[currentIndex];
+      const total = currentQuestions.length;
+      const saved = userAnswers[q.id];
+
+      document.getElementById('quizCounter').textContent = `Question ${currentIndex + 1} of ${total}`;
+      document.getElementById('progressBar').style.width = `${Math.round(((currentIndex + 1) / total) * 100)}%`;
+      document.getElementById('prevQBtn').disabled = currentIndex === 0;
+      document.getElementById('nextQBtn').textContent = currentIndex === total - 1 ? 'Finish & View Score →' : 'Next Question →';
+      updateLiveStats();
+
+      const sectionColors = {
+        vocab: 'bg-sky-50 text-sky-700',
+        grammar: 'bg-violet-50 text-violet-700',
+        setbook: 'bg-emerald-50 text-emerald-700'
+      };
+      const sectionNames = {
+        vocab: 'Vocabulary',
+        grammar: 'Grammar',
+        setbook: 'Set Book'
+      };
+
+      const formattedQ = highlightKeyword(q.q, q.keyword);
+
+      let html = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-bold ${sectionColors[q.section]}">${sectionNames[q.section]}</span>
+            <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">${q.year}</span>
+          </div>
+          ${selectedMode === 'easy' ? '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Confidence Clue Active</span>' : ''}
+        </div>
+        <h3 class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed">${formattedQ}</h3>
+      `;
+
+      // Arabic Hint & Grammar Tip (ONLY in Easy / Confidence Mode)
+      if (selectedMode === 'easy') {
+        html += `
+          <div class="font-arabic bg-amber-50/80 border border-amber-200 rounded-2xl p-4 space-y-1.5 text-right">
+            <p class="text-sm font-semibold text-amber-950">💡 المعنى: ${q.arHint || ''}</p>
+            ${q.grammarTipAr ? `<p class="text-xs sm:text-sm font-bold text-indigo-800">📌 قاعدة الحل: ${q.grammarTipAr}</p>` : ''}
+          </div>
+        `;
+      }
+
+      // Render by Question Type
+      if (q.type === 'mcq') {
+        html += `<div class="grid grid-cols-1 gap-3 pt-1">`;
+        q.options.forEach(opt => {
+          const isChosen = saved && saved.answer === opt;
+          const isRight = opt === q.answer;
+          let cls = 'border-slate-200 bg-slate-50/60 hover:bg-indigo-50 hover:border-indigo-300 text-slate-800';
+          if (saved) {
+            if (isRight) cls = 'border-emerald-500 bg-emerald-50 text-emerald-900 font-bold';
+            else if (isChosen) cls = 'border-rose-500 bg-rose-50 text-rose-900';
+            else cls = 'border-slate-200 bg-white text-slate-400';
+          }
+          const safeOpt = opt.replace(/'/g, "\\'");
+          html += `
+            <button type="button" ${saved ? 'disabled' : ''} onclick="answerMCQ('${safeOpt}')"
+              class="w-full text-left p-4 rounded-2xl border-2 transition cursor-pointer flex items-center justify-between gap-3 ${cls}">
+              <span class="text-sm sm:text-base">${opt}</span>
+              ${saved && isRight ? '<span class="text-emerald-600 font-extrabold shrink-0">✓</span>' : ''}
+              ${saved && isChosen && !isRight ? '<span class="text-rose-600 font-extrabold shrink-0">✗</span>' : ''}
+            </button>
+          `;
+        });
+        html += `</div>`;
+      } else if (q.type === 'fill') {
+        html += `
+          <div class="space-y-3 pt-1">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Tap the correct word from the word bank:</p>
+            <div class="flex flex-wrap gap-2.5">
+        `;
+        q.bank.forEach(word => {
+          const isChosen = saved && saved.answer === word;
+          const isRight = word === q.answer;
+          let cls = 'bg-white border-2 border-slate-200 text-slate-800 hover:border-indigo-400 hover:bg-indigo-50';
+          if (saved) {
+            if (isRight) cls = 'bg-emerald-50 border-2 border-emerald-500 text-emerald-800 font-bold';
+            else if (isChosen) cls = 'bg-rose-50 border-2 border-rose-500 text-rose-800';
+            else cls = 'bg-slate-50 border-2 border-slate-100 text-slate-400';
+          }
+          html += `
+            <button type="button" ${saved ? 'disabled' : ''} onclick="answerMCQ('${word.replace(/'/g, "\\'")}')"
+              class="px-4 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer ${cls}">
+              ${word}
+            </button>
+          `;
+        });
+        html += `</div></div>`;
+      } else if (q.type === 'setbook') {
+        html += `
+          <div class="space-y-4 pt-2">
+            <button type="button" id="revealBtn" onclick="revealSetbook()"
+              class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition cursor-pointer">
+              Reveal Model Answer
+            </button>
+            <div id="modelAnswerBox" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-5 space-y-3">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-1">Model Answer</p>
+                <p class="text-sm sm:text-base font-medium text-emerald-950">${q.modelAnswer}</p>
+              </div>
+              <div class="pt-2 border-t border-emerald-200 flex flex-wrap gap-2.5">
+                <span class="text-xs font-semibold text-emerald-800 self-center mr-1">Did you get it?</span>
+                <button type="button" onclick="markSetbook(true)"
+                  class="px-4 py-2 rounded-xl text-xs font-bold cursor-pointer transition ${saved && saved.isCorrect ? 'bg-emerald-600 text-white' : 'bg-white border border-emerald-300 text-emerald-800 hover:bg-emerald-100'}">
+                  ✓ I Got It
+                </button>
+                <button type="button" onclick="markSetbook(false)"
+                  class="px-4 py-2 rounded-xl text-xs font-bold cursor-pointer transition ${saved && !saved.isCorrect ? 'bg-rose-600 text-white' : 'bg-white border border-rose-300 text-rose-700 hover:bg-rose-50'}">
+                  ✗ Need Review
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      document.getElementById('questionCard').innerHTML = html;
+      if (q.type === 'setbook' && saved) {
+        revealSetbook();
+      }
+    }
+
+    function answerMCQ(choice) {
+      const q = currentQuestions[currentIndex];
+      if (userAnswers[q.id]) return;
+      const isCorrect = choice === q.answer;
+      userAnswers[q.id] = { answer: choice, isCorrect };
+      renderQuestion();
+    }
+
+    function revealSetbook() {
+      const box = document.getElementById('modelAnswerBox');
+      if (box) box.classList.remove('hidden');
+      const btn = document.getElementById('revealBtn');
+      if (btn) btn.classList.add('hidden');
+    }
+
+    function markSetbook(isCorrect) {
+      const q = currentQuestions[currentIndex];
+      userAnswers[q.id] = { answer: isCorrect ? 'knew' : 'review', isCorrect };
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIndex < currentQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    // ===================== RESULTS SCREEN =====================
+    function showResults() {
+      document.getElementById('quizView').classList.add('hidden');
+      document.getElementById('resultsView').classList.remove('hidden');
+
+      const total = currentQuestions.length;
+      let correct = 0;
+      mistakesList = [];
+      const stats = { vocab: [0, 0], grammar: [0, 0], setbook: [0, 0] };
+
+      currentQuestions.forEach(q => {
+        stats[q.section][1]++;
+        const entry = userAnswers[q.id];
+        if (entry && entry.isCorrect) {
+          correct++;
+          stats[q.section][0]++;
+        } else {
+          mistakesList.push(q);
+        }
+      });
+
+      const pct = total ? Math.round((correct / total) * 100) : 0;
+      document.getElementById('finalPercent').textContent = `${pct}%`;
+      document.getElementById('resultHeading').textContent =
+        pct >= 85 ? 'Outstanding Work! 🎉' : pct >= 60 ? 'Good Progress! Keep Going' : 'Keep Practicing — You Got This!';
+      document.getElementById('resultSub').textContent = `You scored ${correct} out of ${total} correctly.`;
+
+      const labels = { vocab: 'Vocabulary', grammar: 'Grammar', setbook: 'Set Book' };
+      const grid = document.getElementById('breakdownGrid');
+      grid.innerHTML = '';
+      ['vocab', 'grammar', 'setbook'].forEach(sec => {
+        if (stats[sec][1] > 0) {
+          const spct = Math.round((stats[sec][0] / stats[sec][1]) * 100);
+          grid.innerHTML += `
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500">${labels[sec]}</p>
+              <p class="text-2xl font-extrabold text-slate-900 mt-1">${stats[sec][0]} / ${stats[sec][1]}</p>
+              <p class="text-xs font-semibold text-emerald-600 mt-0.5">${spct}%</p>
+            </div>
+          `;
+        }
+      });
+
+      const retryBtn = document.getElementById('retryMistakesBtn');
+      if (mistakesList.length > 0) {
+        retryBtn.classList.remove('hidden');
+        document.getElementById('mistakeCount').textContent = mistakesList.length;
+      } else {
+        retryBtn.classList.add('hidden');
+      }
+    }
+
+    function retryMistakes() {
+      if (mistakesList.length > 0) {
+        startQuiz([...mistakesList]);
+      }
+    }
+
+    // Initialize default summary
+    updateSummary();
+  </script>
+</body>
+</html>
